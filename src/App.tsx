@@ -1,16 +1,24 @@
 import { useState, useEffect } from "react";
 import "./App.css";
 
+// Define a Memo type
+type Memo = {
+  _id: string;
+  name: string;
+  message: string;
+  createdAt: string;
+};
+
 function App() {
-  const [name, setName] = useState("");
-  const [message, setMessage] = useState("");
-  const [memos, setMemos] = useState([]);
+  const [name, setName] = useState<string>("");
+  const [message, setMessage] = useState<string>("");
+  const [memos, setMemos] = useState<Memo[]>([]);
 
   // Fetch memos from backend
   const fetchMemos = async () => {
     try {
       const res = await fetch("https://memo-back-lul3.onrender.com/memos");
-      const data = await res.json();
+      const data: Memo[] = await res.json();
       setMemos(data);
     } catch (err) {
       console.error("Error fetching memos:", err);
@@ -18,7 +26,7 @@ function App() {
   };
 
   // Submit memo to backend
-  const handleSubmit = async (e) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     try {
       await fetch("https://memo-back-lul3.onrender.com/submit", {
@@ -59,7 +67,9 @@ function App() {
               type="text"
               placeholder="Name"
               value={name}
-              onChange={(e) => setName(e.target.value)}
+              onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
+                setName(e.target.value)
+              }
               className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-3 focus:ring-amber-600"
             />
           </div>
@@ -69,7 +79,9 @@ function App() {
               id="message"
               placeholder="Enter your message"
               value={message}
-              onChange={(e) => setMessage(e.target.value)}
+              onChange={(e: React.ChangeEvent<HTMLTextAreaElement>) =>
+                setMessage(e.target.value)
+              }
               className="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-600 h-32 resize-none"
             ></textarea>
           </div>
@@ -86,10 +98,10 @@ function App() {
       <div className="max-w-2xl mx-auto mt-10 p-6">
         <h2 className="text-3xl font-bold mb-4 text-amber-700">Saved Memos</h2>
         <ul className="space-y-4">
-          {memos.map((memo) => (
+          {memos.map((memo: Memo) => (
             <li
               key={memo._id}
-              className="p-4 border rounded-md shadow-sm bg-white text-black"
+              className="p-4 border rounded-md shadow-sm bg-amber-200 text-black"
             >
               <p className="font-semibold">{memo.name}</p>
               <p>{memo.message}</p>
@@ -101,7 +113,7 @@ function App() {
         </ul>
       </div>
     </>
-  );  
+  );
 }
 
 export default App;
